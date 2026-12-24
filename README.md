@@ -1,73 +1,120 @@
-# Gap
-Flutter widgets for easily adding gaps inside Flex widgets such as Columns and Rows or scrolling views.
+# gap
 
-[![Pub](https://img.shields.io/pub/v/gap.svg)](https://pub.dartlang.org/packages/gap)
+![Gaps growing and shrinking in a Column and a Row][banner]
 
-### Introduction
+[![Pub version](https://img.shields.io/pub/v/gap?color=2A9D8F)][pub] [![Likes](https://img.shields.io/pub/likes/gap?color=2A9D8F)][pub] [![Downloads](https://img.shields.io/pub/dm/gap?color=2A9D8F)][pub] [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-E76F51)][sponsor]
 
-When it comes to add empty space between widgets inside a `Column` or a `Row`, we have multiple options:
-- We can either add a `Padding` around these widgets but it's very verbose
-- Or we can add `SizedBox` widgets between them.
+**Add space between widgets without thinking about the direction.** `Gap(16)` is 16 pixels high in a `Column` and 16 pixels wide in a `Row`.
 
-`Gap` is another option. It's like `SizedBox` but you don't have to know if it's inside a `Row` or a `Column`. So that it's less verbose than using a `SizedBox`.
+| Without `gap` | With `gap` |
+| --- | --- |
+| `const SizedBox(height: 16)` in a `Column` | `const Gap(16)` |
+| `const SizedBox(width: 16)` in a `Row` | `const Gap(16)` |
+| `const SliverToBoxAdapter(child: SizedBox(height: 16))` | `const SliverGap(16)` |
 
-## Getting started
+Turn a `Row` into a `Column` and your spacing still works.
 
-In your library add the following import:
+## Installation
 
-```dart
-import 'package:gap/gap.dart';
+```shell
+flutter pub add gap
 ```
 
-Then you just have to add a `Gap` inside a `Column` or a `Row` with the specified extent.
+## Quick start
 
 ```dart
-return Column(
-  children: <Widget>[
-    Container(color: Colors.red, height: 20),
-    const Gap(20), // Adds an empty space of 20 pixels.
-    Container(color: Colors.red, height: 20),
+Column(
+  children: const [
+    Text('Title'),
+    Gap(8),
+    Text('Subtitle'),
+    Gap(24),
+    Text('Body'),
   ],
-);
+)
 ```
 
-The `Gap` widget also works inside `Scrollable` widgets such as `ListViews`. In these cases, it will occupy the space in the same direction as the `Scrollable`.
+`Gap` works in a `Row`, a `Column`, a `Flex`, a `Wrap`, a `WidgetSpan` and in scrollable widgets such as `ListView`.
 
-### MaxGap
+> If all your gaps are the same, the `spacing` parameter of `Row` and `Column` (Flutter 3.27 and later) is enough. `Gap` is for when they are not.
 
-This package also comes with a `MaxGap` widget.
-The `MaxGap` widget will try to fill the available space in a `Column` or a `Row` with the specified size. If the available space
-is lesser than the specified size, the `MaxGap` widget will only take the available space.
+## Pick the right gap
 
-It's useful when you want to have a gap that shrinks to avoid an overflow otherwise.
+| Widget | Use it for |
+| --- | --- |
+| `Gap` | A fixed space. |
+| `MaxGap` | A space that shrinks when there is not enough room, instead of overflowing. |
+| `SliverGap` | A fixed space between slivers, in a `CustomScrollView`. |
+| `AnimatedGap` | A `Gap` that animates when its size or color changes. |
+| `SliverAnimatedGap` | The same, between slivers. |
 
-
-### Other parameters
-
-By default a `Gap` will have no extent in the opposite direction of the `Flex` parent.
-If you want the `Gap` to have a color, you'll have to set the `color` and the `crossAxisExtent` parameters.
-You can also use the `Gap.expand` constructor to expand the `Gap` in the opposite direction of the `Flex` parent.
-
-### SliverGap
-
-There is also a Sliver version of the `Gap` widget:
+### A gap that shrinks
 
 ```dart
-return CustomScrollView(
-  slivers: <Widget>[
-    const SliverGap(20), // Adds an empty space of 20 pixels.
+Row(
+  children: const [
+    Text('Left'),
+    MaxGap(200), // 200 pixels at most, less if there is no room.
+    Text('Right'),
   ],
-);
+)
 ```
 
-## Changelog
+### A gap between slivers
 
-Please see the [Changelog](https://github.com/letsar/gap/blob/master/CHANGELOG.md) page to know what's recently changed.
+```dart
+CustomScrollView(
+  slivers: [
+    SliverList.list(children: const [Text('First list')]),
+    const SliverGap(32),
+    SliverList.list(children: const [Text('Second list')]),
+  ],
+)
+```
 
-## Contributions
+### A gap that animates
 
-Feel free to contribute to this project.
+```dart
+AnimatedGap(
+  isExpanded ? 48 : 8,
+  duration: const Duration(milliseconds: 300),
+  curve: Curves.easeOut,
+)
+```
 
-If you find a bug or want a feature, but don't know how to fix/implement it, please fill an [issue](https://github.com/letsar/gap/issues).  
-If you fixed a bug or implemented a feature, please send a [pull request](https://github.com/letsar/gap/pulls).
+### A gap with a color
 
+A gap is invisible by default. To color it, give it a size in the other direction with `crossAxisExtent`, or use `Gap.expand` to fill it:
+
+```dart
+Column(
+  children: const [
+    Text('Above'),
+    Gap.expand(4, color: Colors.teal),
+    Text('Below'),
+  ],
+)
+```
+
+See the [API reference][api] and the [example app][example] for more.
+
+## Support this package
+
+I'm [Romain](https://github.com/letsar), and I maintain this package in my free time. If it saves time for you or your company, you can [sponsor me on GitHub][sponsor] or [buy me a coffee][coffee]. It gives me more time to answer issues, review pull requests and keep up with new Flutter versions.
+
+You may also like my other packages: [flutter_slidable](https://pub.dev/packages/flutter_slidable) (swipe actions for list items), [flutter_staggered_grid_view](https://pub.dev/packages/flutter_staggered_grid_view) (masonry, quilted and other grids), [flutter_sticky_header](https://pub.dev/packages/flutter_sticky_header) (sticky headers for slivers), [overflow_view](https://pub.dev/packages/overflow_view) (show what fits, count the rest).
+
+## Contributing
+
+Found a bug or missing a feature? [Open an issue][issues]. [Pull requests][pulls] are welcome too. The [changelog][changelog] lists what is new in each version.
+
+<!-- Links -->
+[banner]: https://raw.githubusercontent.com/letsar/gap/assets/banner.gif
+[pub]: https://pub.dev/packages/gap
+[api]: https://pub.dev/documentation/gap/latest/
+[example]: https://github.com/letsar/gap/tree/master/example
+[changelog]: https://github.com/letsar/gap/blob/master/CHANGELOG.md
+[issues]: https://github.com/letsar/gap/issues
+[pulls]: https://github.com/letsar/gap/pulls
+[sponsor]: https://github.com/sponsors/letsar
+[coffee]: https://www.buymeacoffee.com/romainrastel
