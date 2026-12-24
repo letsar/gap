@@ -2,6 +2,19 @@ name: gap
 description: Flutter widgets for easily adding gaps inside Flex widgets such as Columns and Rows or scrolling views.
 version: 3.1.0
 homepage: https://github.com/letsar/gap
+repository: https://github.com/letsar/gap
+issue_tracker: https://github.com/letsar/gap/issues
+funding:
+  - https://github.com/sponsors/letsar
+  - https://www.buymeacoffee.com/romainrastel
+topics:
+  - gap
+  - spacing
+  - layout
+  - widget
+screenshots:
+  - description: Gaps growing and shrinking in a Column and a Row.
+    path: screenshots/cover.png
 
 environment:
   sdk: '>=2.12.0 <4.0.0'
