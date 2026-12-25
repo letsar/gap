@@ -1,3 +1,7 @@
+// With the language version of this package, const flexes do not compile on
+// recent versions of Flutter.
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,7 +79,7 @@ void main() {
   testWidgets('Gap inside a Row inside a SingleChildScrollView',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Directionality(
+      Directionality(
         textDirection: TextDirection.ltr,
         child: Center(
           child: SizedBox(
@@ -103,7 +107,7 @@ void main() {
             child: Row(
               children: [
                 Container(width: 100),
-                const SingleChildScrollView(
+                SingleChildScrollView(
                   child: Gap(100),
                 ),
                 Container(width: 100),

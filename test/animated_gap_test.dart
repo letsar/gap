@@ -1,3 +1,7 @@
+// With the language version of this package, const flexes do not compile on
+// recent versions of Flutter.
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart';
@@ -31,7 +35,7 @@ void main() {
       const double crossAxisExtentB = 35;
 
       await tester.pumpWidget(
-        const Column(
+        Column(
           children: [
             AnimatedGap(
               mainAxisExtentA,
@@ -47,7 +51,7 @@ void main() {
       expect(box.size.width, crossAxisExtentA);
 
       await tester.pumpWidget(
-        const Column(
+        Column(
           children: [
             AnimatedGap(
               mainAxisExtentB,
@@ -80,7 +84,7 @@ void main() {
     'AnimatedGap color animation',
     (WidgetTester tester) async {
       await tester.pumpWidget(
-        const Column(
+        Column(
           children: [
             AnimatedGap(
               10,
@@ -97,7 +101,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const Column(
+        Column(
           children: [
             AnimatedGap(
               10,

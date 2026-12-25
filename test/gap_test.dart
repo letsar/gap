@@ -1,3 +1,7 @@
+// With the language version of this package, const flexes do not compile on
+// recent versions of Flutter.
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart';
@@ -37,7 +41,7 @@ void main() {
 
   testWidgets('Gap size in a Row', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Row(
+      Row(
         textDirection: TextDirection.ltr,
         children: <Widget>[
           Gap(100, crossAxisExtent: 20),
@@ -52,7 +56,7 @@ void main() {
 
   testWidgets('Gap size in a Column', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Column(
+      Column(
         textDirection: TextDirection.ltr,
         children: <Widget>[
           Gap(100, crossAxisExtent: 20),
@@ -67,7 +71,7 @@ void main() {
 
   testWidgets('Gap.expand size in a Column', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Center(
+      Center(
         child: SizedBox(
           width: 200,
           child: Column(
@@ -87,7 +91,7 @@ void main() {
 
   testWidgets('MaxGap size in a Row', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Row(
+      Row(
         textDirection: TextDirection.ltr,
         children: <Widget>[
           MaxGap(100, crossAxisExtent: 20),
@@ -102,7 +106,7 @@ void main() {
 
   testWidgets('MaxGap size in a constrained Row', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Center(
+      Center(
         child: SizedBox(
           width: 50,
           child: Row(
@@ -122,7 +126,7 @@ void main() {
 
   testWidgets('MaxGap size in a Column', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Column(
+      Column(
         textDirection: TextDirection.ltr,
         children: <Widget>[
           MaxGap(100, crossAxisExtent: 20),
@@ -138,7 +142,7 @@ void main() {
   testWidgets('MaxGap size in a constrained Column',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      const Center(
+      Center(
         child: SizedBox(
           height: 50,
           child: Column(
@@ -176,5 +180,27 @@ void main() {
         '   null\n',
       ),
     );
+  });
+
+  testWidgets('Gap in a baseline-aligned Row with an intrinsic height',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: IntrinsicHeight(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: const <Widget>[Text('a'), Gap(10), Text('b')],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(Gap)).width, 10);
   });
 }

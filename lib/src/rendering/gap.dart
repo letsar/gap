@@ -58,8 +58,8 @@ class RenderGap extends RenderBox {
   /// of the paragraph.
   bool get _isInline {
     RenderObject? node = parent;
-    while (node is RenderObjectWithChildMixin &&
-        node is! RenderAbstractViewport) {
+    while (
+        node is RenderObjectWithChildMixin && node is! RenderAbstractViewport) {
       if (node.parentData is TextParentData) {
         return true;
       }
@@ -138,6 +138,17 @@ class RenderGap extends RenderBox {
         'inside a WidgetSpan, or its fallbackDirection must not be null',
       );
     }
+  }
+
+  // A gap has no baseline.
+  // Not marked as an override since it only exists from Flutter 3.22, and the
+  // package supports older versions.
+  // ignore: annotate_overrides
+  double? computeDryBaseline(
+    covariant BoxConstraints constraints,
+    TextBaseline baseline,
+  ) {
+    return null;
   }
 
   @override
