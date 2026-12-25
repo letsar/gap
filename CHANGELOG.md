@@ -1,3 +1,10 @@
+## 3.1.1
+### Fixed
+- Gap no longer throws in debug mode when its baseline is asked for before layout, for example in a baseline-aligned Row inside an IntrinsicHeight, or in a baseline-aligned WidgetSpan.
+
+### Changed
+- New README.
+
 ## 3.1.0
 ### Added
 - `AnimatedGap` and `SliverAnimatedGap` (See https://github.com/letsar/gap/pull/8)
